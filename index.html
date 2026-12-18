@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sendas de Pasaje | Rutas y consejos para ciclismo y caminata</title>
+<meta name="description" content="Guía informativa de rutas y consejos para practicar ciclismo y caminata en el cantón Pasaje, El Oro, Ecuador.">
+<style>
+:root{--verde:#2c6e49;--verde-o:#1f4f35;--rio:#1b6b8a;--sol:#f4b400;--tierra:#4a3426;--bruma:#edf3f0;--tinta:#1d2a24;--blanco:#fff;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:1rem/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--bruma)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2.2rem,8vw,3.8rem)}h2{font-size:clamp(1.6rem,5vw,2.3rem)}h3{font-size:1.2rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--rio)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+section{padding:3.5rem 0}
+header{position:sticky;top:0;z-index:20;background:var(--verde-o);color:var(--blanco)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.logo{font:700 1.15rem Georgia,serif;color:var(--blanco);text-decoration:none}
+.logo span{color:var(--sol)}
+#burger{background:none;border:2px solid var(--blanco);color:var(--blanco);border-radius:8px;padding:.35rem .7rem;font-size:1rem;cursor:pointer}
+nav ul{list-style:none;margin:0;padding:0;display:none;flex-direction:column;position:absolute;left:0;right:0;top:58px;background:var(--verde-o);padding:.5rem 4%}
+nav ul.open{display:flex}
+nav a{display:block;padding:.7rem 0;color:var(--blanco);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.15)}
+nav a:hover,nav a.act{color:var(--sol)}
+.hero{background:linear-gradient(#cfe6ef,#edf3f0 85%);padding:2.5rem 0 0}
+.hero p.lema{font-size:1.2rem;color:var(--verde-o);font-weight:600}
+.hero svg{display:block;width:100%;height:auto;margin-top:1.5rem}
+.trail{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn{display:inline-block;background:var(--verde);color:var(--blanco);padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--verde-o)}
+.resumen{display:grid;gap:1rem;margin-top:2rem}
+.resumen div{background:var(--blanco);border-left:5px solid var(--sol);padding:1rem 1.2rem;border-radius:var(--r)}
+.resumen strong{display:block;font-family:Georgia,serif;font-size:1.1rem}
+.alt{background:var(--blanco)}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
+.filtros button{border:2px solid var(--verde);background:var(--blanco);color:var(--verde-o);padding:.45rem 1rem;border-radius:999px;font-size:.95rem;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--verde);color:var(--blanco)}
+.cards{display:grid;gap:1rem}
+.card{background:var(--blanco);border:1px solid #cfdcd5;border-radius:var(--r);padding:1.2rem;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.alt .card{background:var(--bruma)}
+.card[hidden]{display:none}
+.tag{display:inline-block;font-size:.8rem;background:var(--sol);color:var(--tierra);padding:.1rem .6rem;border-radius:999px;margin:0 .3rem .5rem 0;font-weight:600}
+.dos{display:grid;gap:1.5rem;align-items:center}
+figure{margin:0}
+figure svg{width:100%;height:auto;border-radius:var(--r);background:#dcebe4}
+figcaption{font-size:.9rem;color:#46564d;margin-top:.4rem}
+iframe{width:100%;height:320px;border:0;border-radius:var(--r)}
+.plan{background:var(--verde-o);color:var(--blanco);border-radius:var(--r);padding:1.5rem}
+.plan label{display:block;margin:.8rem 0 .3rem;font-weight:600}
+.plan select,.plan input[type=range]{width:100%}
+.plan select{padding:.5rem;border-radius:8px;border:0;font-size:1rem}
+.res{background:rgba(255,255,255,.12);border-radius:10px;padding:1rem;margin-top:1rem;min-height:5rem}
+.res b{color:var(--sol)}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{margin:.4rem 0}
+.lista label{display:flex;gap:.6rem;align-items:center;cursor:pointer}
+.lista input{width:1.2rem;height:1.2rem;accent-color:var(--verde)}
+progress{width:100%;height:12px;accent-color:var(--verde);margin-top:.6rem}
+table{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:var(--r);overflow:hidden}
+th,td{padding:.8rem;text-align:left;border-bottom:1px solid #d9e4de;vertical-align:top;font-size:.95rem}
+th{background:var(--verde);color:var(--blanco)}
+.scroll{overflow-x:auto}
+footer{background:var(--tierra);color:#f1e7df;padding:2rem 0;font-size:.9rem}
+footer p{max-width:none}
+@media(min-width:760px){
+#burger{display:none}
+nav ul{display:flex;flex-direction:row;position:static;padding:0;gap:1.4rem;background:none}
+nav a{border:0;padding:.4rem 0}
+.resumen{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}
+.dos{grid-template-columns:1fr 1fr}
+.hero{padding-top:4rem}
+}
+@media(prefers-reduced-motion:reduce){.trail{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#inicio">Sendas de <span>Pasaje</span></a>
+<button id="burger" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+<nav aria-label="Principal">
+<ul id="menu">
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#rutas">Rutas</a></li>
+<li><a href="#consejos">Consejos</a></li>
+<li><a href="#fuentes">Fuentes</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+<div class="wrap">
+<h1>Sendas de Pasaje</h1>
+<p class="lema">Camina, pedalea y conoce tu cantón.</p>
+<p>Esta guía reúne ideas de rutas y consejos prácticos para salir a caminar o a montar bicicleta en Pasaje, El Oro. Está pensada para estudiantes, familias y deportistas principiantes que quieren moverse más, cuidar su salud y descubrir los paisajes cercanos.</p>
+<a class="btn" href="#rutas">Explorar rutas</a>
+<div class="resumen">
+<div><strong>Salud</strong>Moverte con regularidad ayuda al corazón, al cuerpo y al ánimo.</div>
+<div><strong>Territorio</strong>Pasaje tiene zonas rurales con ríos, balnearios y paisajes de montaña.</div>
+<div><strong>Seguridad</strong>Con buena planificación y equipo básico, cada salida es más segura.</div>
+</div>
+<figure>
+<svg viewBox="0 0 600 220" role="img" aria-label="Ilustración de colinas verdes con un sendero que serpentea hacia el sol">
+<rect width="600" height="220" fill="#cfe6ef"/>
+<circle cx="500" cy="55" r="30" fill="#f4b400"/>
+<path d="M0 150 Q100 80 210 130 T420 110 T600 130 V220 H0Z" fill="#6fa886"/>
+<path d="M0 185 Q150 120 300 165 T600 160 V220 H0Z" fill="#2c6e49"/>
+<path class="trail" d="M60 215 C140 170 90 150 200 150 S330 190 400 150 S500 120 540 100" fill="none" stroke="#f4b400" stroke-width="5" stroke-linecap="round" stroke-dasharray="900"/>
+</svg>
+<figcaption>Ilustración: un sendero que sube entre colinas verdes, como los caminos rurales del cantón.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="rutas" class="alt">
+<div class="wrap">
+<h2>Rutas y lugares para salir</h2>
+<p>Estas son zonas del cantón Pasaje que los estudios turísticos describen por su paisaje y su turismo de aventura. Los tiempos son sugerencias para planificar; antes de salir, revisa el recorrido en un mapa y avisa a un adulto de tu familia.</p>
+<div class="dos">
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Ilustración de una persona en bicicleta con casco">
+<rect width="300" height="200" fill="#dcebe4"/>
+<path d="M0 170H300" stroke="#4a3426" stroke-width="4"/>
+<circle cx="90" cy="140" r="30" fill="none" stroke="#1d2a24" stroke-width="6"/>
+<circle cx="215" cy="140" r="30" fill="none" stroke="#1d2a24" stroke-width="6"/>
+<path d="M90 140L130 95H190L215 140M130 95L150 140H90M150 140L190 95" fill="none" stroke="#1b6b8a" stroke-width="6" stroke-linejoin="round"/>
+<path d="M140 90L160 55L190 70L190 95" fill="none" stroke="#2c6e49" stroke-width="9" stroke-linecap="round"/>
+<circle cx="168" cy="38" r="14" fill="#f4b400"/>
+<path d="M154 34a14 14 0 0 1 28 0Z" fill="#2c6e49"/>
+</svg>
+<figcaption>Ilustración: ciclista con casco, equipo básico para toda salida.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Ilustración de una persona caminando con mochila y gorra">
+<rect width="300" height="200" fill="#dcebe4"/>
+<path d="M0 175H300" stroke="#4a3426" stroke-width="4"/>
+<circle cx="150" cy="45" r="16" fill="#f4b400"/>
+<path d="M130 38h40l8 6h-56z" fill="#1b6b8a"/>
+<path d="M150 62V118M150 80L125 105M150 80L178 100M150 118L130 170M150 118L172 170" stroke="#2c6e49" stroke-width="9" stroke-linecap="round" fill="none"/>
+<rect x="152" y="70" width="26" height="38" rx="6" fill="#4a3426"/>
+</svg>
+<figcaption>Ilustración: caminante con gorra y mochila ligera.</figcaption>
+</figure>
+</div>
+
+<h3 style="margin-top:2rem">Filtra por tipo de actividad</h3>
+<div class="filtros" role="group" aria-label="Filtros de rutas">
+<button aria-pressed="true" data-f="todas">Todas</button>
+<button aria-pressed="false" data-f="caminata">Caminata</button>
+<button aria-pressed="false" data-f="ciclismo">Ciclismo</button>
+<button aria-pressed="false" data-f="facil">Nivel fácil</button>
+</div>
+<div class="cards" id="cards">
+<article class="card" data-t="caminata ciclismo facil">
+<span class="tag">Fácil</span><span class="tag">Caminata y bici</span>
+<h3>Circuito urbano y parques</h3>
+<p>Recorridos por calles tranquilas y parques de la ciudad de Pasaje. Son ideales para empezar, practicar el equilibrio en bicicleta o caminar con la familia.</p>
+<p><strong>Tiempo sugerido:</strong> 30 a 60 minutos. <strong>Mejor hora:</strong> primeras horas de la mañana o al atardecer.</p>
+</article>
+<article class="card" data-t="caminata ciclismo">
+<span class="tag">Medio</span><span class="tag">Caminata y bici</span>
+<h3>Hacia Chillayacu</h3>
+<p>Comuna con balneario cerca del límite con la provincia del Azuay. La prensa local la ubica a unos 20 minutos del centro del cantón en vehículo, por lo que en bicicleta requiere más tiempo y buena condición.</p>
+<p><strong>Tiempo sugerido:</strong> medio día. Lleva agua extra y ropa de repuesto.</p>
+</article>
+<article class="card" data-t="caminata">
+<span class="tag">Medio</span><span class="tag">Caminata</span>
+<h3>Uzhcurrumi y Casacay</h3>
+<p>Parroquias rurales con paisajes naturales y atractivos arqueológicos, según estudios turísticos del cantón. Son buenas para caminatas con un guía local o en grupo.</p>
+<p><strong>Tiempo sugerido:</strong> 2 a 4 horas según el sendero que elijas.</p>
+</article>
+<article class="card" data-t="caminata ciclismo">
+<span class="tag">Exigente</span><span class="tag">Aventura</span>
+<h3>Galayacu y La Cocha</h3>
+<p>Poblados con paisajes de montaña, ríos y quebradas donde ha crecido el turismo de aventura. Conviene ir con experiencia, avisar tu ruta y revisar el clima antes de salir.</p>
+<p><strong>Tiempo sugerido:</strong> jornada completa. Evita ir si hay lluvia fuerte.</p>
+</article>
+</div>
+
+<h3 style="margin-top:2.5rem">Ubica Pasaje en el mapa</h3>
+<iframe title="Mapa de Pasaje, El Oro, Ecuador" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-79.86%2C-3.37%2C-79.75%2C-3.29&amp;layer=mapnik&amp;marker=-3.3269%2C-79.8049"></iframe>
+<p style="margin-top:.5rem"><a href="https://www.openstreetmap.org/?mlat=-3.3269&amp;mlon=-79.8049#map=13/-3.3269/-79.8049">Ver mapa más grande en OpenStreetMap</a></p>
+</div>
+</section>
+
+<section id="consejos">
+<div class="wrap">
+<h2>Consejos para salir con seguridad</h2>
+<p>La Organización Mundial de la Salud recomienda que los adultos acumulen al menos 150 minutos semanales de actividad física moderada. Caminar o pedalear es una forma sencilla de lograrlo.</p>
+<div class="dos">
+<div>
+<h3>Antes de salir</h3>
+<ul class="lista" id="lista">
+<li><label><input type="checkbox"> Revisar el clima y elegir una hora fresca</label></li>
+<li><label><input type="checkbox"> Llevar agua suficiente</label></li>
+<li><label><input type="checkbox"> Usar gorra, bloqueador y ropa cómoda</label></li>
+<li><label><input type="checkbox"> Casco puesto y frenos revisados (ciclismo)</label></li>
+<li><label><input type="checkbox"> Avisar a alguien la ruta y la hora de regreso</label></li>
+<li><label><input type="checkbox"> Cargar el celular y llevar algo de comer</label></li>
+</ul>
+<progress id="prog" max="6" value="0" aria-label="Progreso de la lista"></progress>
+<p id="progtxt" style="margin-top:.4rem">Marca lo que ya tienes listo.</p>
+</div>
+<figure>
+<svg viewBox="0 0 300 200" role="img" aria-label="Ilustración de un casco, una botella de agua y el sol">
+<rect width="300" height="200" fill="#dcebe4"/>
+<circle cx="240" cy="50" r="26" fill="#f4b400"/>
+<path d="M50 120a50 50 0 0 1 100 0Z" fill="#1b6b8a"/>
+<rect x="45" y="120" width="110" height="10" rx="5" fill="#1f4f35"/>
+<rect x="185" y="85" width="40" height="85" rx="10" fill="#fff" stroke="#1b6b8a" stroke-width="5"/>
+<rect x="195" y="70" width="20" height="16" rx="4" fill="#2c6e49"/>
+<rect x="190" y="125" width="30" height="40" rx="6" fill="#7ec3dc"/>
+</svg>
+<figcaption>Ilustración: casco, botella de agua y sol fuerte; tres cosas a tener presentes en cada salida.</figcaption>
+</figure>
+</div>
+
+<h3 style="margin-top:2rem">En el camino</h3>
+<div class="cards">
+<article class="card"><h3>Hidratación</h3><p>Bebe pequeños sorbos cada 15 o 20 minutos, aunque no sientas sed. En clima cálido se pierde mucho líquido con el sudor.</p></article>
+<article class="card"><h3>Tráfico</h3><p>Circula por el lado correcto, usa luces o ropa clara y respeta semáforos y señales. Camina de frente al tráfico si no hay vereda.</p></article>
+<article class="card"><h3>Ritmo</h3><p>Empieza despacio y aumenta poco a poco. Si sientes mareo o dolor fuerte, detente, descansa y pide ayuda.</p></article>
+<article class="card"><h3>Cuidado del entorno</h3><p>Lleva tu basura de regreso, no dañes plantas ni cauces de ríos y respeta las propiedades de las comunidades.</p></article>
+</div>
+
+<h3 style="margin-top:2rem">Calculadora de salida</h3>
+<div class="plan">
+<p>Elige tu actividad y la distancia para estimar el tiempo y el agua que necesitas. Son valores orientativos para un ritmo tranquilo.</p>
+<label for="modo">Actividad</label>
+<select id="modo"><option value="4.5">Caminata</option><option value="14">Ciclismo</option></select>
+<label for="km">Distancia: <span id="kmv">8</span> km</label>
+<input type="range" id="km" min="1" max="40" value="8">
+<div class="res" id="res" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="fuentes" class="alt">
+<div class="wrap">
+<h2>Fuentes consultadas</h2>
+<p>Información adaptada con palabras propias a partir de estas fuentes. Fecha de consulta: 18 de diciembre de 2026.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Título</th><th>Autor / institución</th><th>Fecha</th><th>Enlace</th></tr></thead>
+<tbody>
+<tr><td>Actividad física (nota descriptiva)</td><td>Organización Mundial de la Salud (OMS)</td><td>26 jun 2024</td><td><a href="https://www.who.int/mediacentre/factsheets/fs385/es/">who.int</a></td></tr>
+<tr><td>Cerca de 1800 millones de adultos corren riesgo de enfermar por falta de actividad física</td><td>Organización Panamericana de la Salud (OPS)</td><td>26 jun 2024</td><td><a href="https://www.paho.org/es/noticias/26-6-2024-cerca-1800-millones-adultos-corren-riesgo-enfermar-por-falta-actividad-fisica">paho.org</a></td></tr>
+<tr><td>Situación actual turística en el cantón Pasaje: un análisis desde el contexto económico del sector</td><td>Apolo Vivanco, Sotomayor Pereira y Brito Gaona, Revista Científica Agroecosistemas</td><td>Abr 2019</td><td><a href="https://aes.ucf.edu.cu/index.php/aes/article/download/247/268/526">aes.ucf.edu.cu</a></td></tr>
+<tr><td>La oferta turística del sitio Galayacu y su incidencia en el desarrollo de Pasaje, El Oro</td><td>Poma Iñiguez y Miranda Ordoñez, Universidad Técnica de Machala</td><td>2023</td><td><a href="https://repositorio.utmachala.edu.ec/items/5d3294ac-e3c1-488c-92a7-cc3fbd68af7b">repositorio.utmachala.edu.ec</a></td></tr>
+<tr><td>Análisis del sistema turístico de la parroquia Uzhcurrumi del cantón Pasaje</td><td>Juca Loaiza y Ávila Morocho, Universidad Técnica de Machala</td><td>2022</td><td><a href="https://repositorio.utmachala.edu.ec/bitstream/48000/20226/1/Trabajo_Titulacion_699.pdf">repositorio.utmachala.edu.ec</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong>Sendas de Pasaje</strong> – Sitio informativo escolar sobre rutas y consejos para ciclismo y caminata. Las ilustraciones son gráficos propios en SVG. Antes de salir, confirma recorridos y condiciones del clima.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+
+var btns=document.querySelectorAll('.filtros button'),cards=document.querySelectorAll('#cards .card');
+btns.forEach(function(x){x.addEventListener('click',function(){
+btns.forEach(function(y){y.setAttribute('aria-pressed','false')});
+x.setAttribute('aria-pressed','true');
+var f=x.dataset.f;
+cards.forEach(function(c){c.hidden=!(f==='todas'||c.dataset.t.split(' ').indexOf(f)>-1)});
+})});
+
+var km=document.getElementById('km'),modo=document.getElementById('modo'),res=document.getElementById('res'),kv=document.getElementById('kmv');
+function calc(){
+var d=+km.value,v=+modo.value,h=d/v,min=Math.round(h*60);
+var agua=Math.max(0.5,Math.round(h*0.6*10)/10);
+var t=min>=60?Math.floor(min/60)+' h '+(min%60)+' min':min+' min';
+kv.textContent=d;
+res.innerHTML='Tiempo aproximado: <b>'+t+'</b><br>Agua sugerida: <b>'+agua.toFixed(1)+' litros</b> como mínimo'+(h>2?'<br>Es una salida larga: lleva comida y descansa cada hora.':'');
+}
+km.addEventListener('input',calc);modo.addEventListener('change',calc);calc();
+
+var cb=document.querySelectorAll('#lista input'),p=document.getElementById('prog'),pt=document.getElementById('progtxt');
+cb.forEach(function(c){c.addEventListener('change',function(){
+var n=document.querySelectorAll('#lista input:checked').length;
+p.value=n;pt.textContent=n===cb.length?'¡Todo listo para salir!':n+' de '+cb.length+' cosas listas.';
+})});
+
+var secs=document.querySelectorAll('main section'),links=document.querySelectorAll('nav a');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(function(s){io.observe(s)});
+}
+})();
+</script>
+</body>
+</html>
